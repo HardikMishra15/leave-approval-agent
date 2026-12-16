@@ -21,7 +21,7 @@ def _wrap(label: str, value: str, indent: int = 2) -> str:
 def header(meta: Dict[str, Any], llm_label: str) -> str:
     lines = [
         HEAVY,
-        "AI-POWERED EMPLOYEE LEAVE APPROVAL  |  LangGraph + FAISS + RAG",
+        "EMPLOYEE LEAVE APPROVAL AGENT PROJECT BY HARDIK MISHRA  |  LangGraph + FAISS + RAG",
         HEAVY,
         f"policy PDF        : {meta.get('pdf')}",
         f"pages / chunks    : {meta.get('pages')} pages -> {meta.get('chunks')} chunks "

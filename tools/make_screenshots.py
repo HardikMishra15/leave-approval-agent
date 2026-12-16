@@ -85,7 +85,7 @@ def render(text: str, path: Path, caption: str) -> None:
     draw.rectangle([0, 0, width, 32], fill=BAR)
     for index, colour in enumerate([(255, 95, 86), (255, 189, 46), (39, 201, 63)]):
         draw.ellipse([14 + index * 20, 11, 24 + index * 20, 21], fill=colour)
-    draw.text((width / 2 - 190, 9), "hardik.mishra@sdbi.in: ~/leave-approval-agent", font=_font(13), fill=GREY)
+    draw.text((width / 2 - 190, 9), "Employee Leave Approval Agent Project By Hardik Mishra", font=_font(13), fill=GREY)
 
     y = 46
     for line in lines:

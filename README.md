@@ -1,4 +1,4 @@
-# Employee Leave Approval
+# Employee Leave Approval Agent Project By Hardik Mishra
 
 This project checks leave requests against the fictional Northbridge Solutions
 policy. It finds the relevant clauses in the supplied PDF, applies the rules in
