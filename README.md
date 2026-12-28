@@ -1,4 +1,9 @@
-# Employee Leave Approval Agent Project By Hardik Mishra
+# Employee Leave Approval Agent
+
+A LangGraph workflow that reads a leave policy, checks every request against the
+rules in code, and returns APPROVED, REJECTED or PENDING_REVIEW with the reason.
+Built by Hardik Mishra for a coursework brief; kept public because the split
+between the model and the rules is the useful part.
 
 This project checks leave requests against the fictional Northbridge Solutions
 policy. It finds the relevant clauses in the supplied PDF, applies the rules in
@@ -122,12 +127,34 @@ The policy questions cover casual-leave limits and notice, sick-leave
 documentation, and two topics the policy doesn't address: the CEO's leave
 history and leave encashment.
 
+## Sample output
+
+From a clean clone with no API key, `python run_tests.py`:
+
+```
+[PASS] M1  Within balance                   expected APPROVED        got APPROVED
+       Annual, 2 days, balance 8; notice confirmed
+       APPROVED under section 4.1 and 4.2: annual leave within the available
+       balance, requested 2 working days ahead as required, with notice confirmed.
+[PASS] M2  Insufficient balance             expected REJECTED        got REJECTED
+       Annual, 9 days, balance 4
+       REJECTED under section 3.3: 9 day(s) requested but only 4 day(s) available.
+...
+RESULT: 10/10 checks passed
+```
+
+The whole run is in [`docs/sample-run.txt`](docs/sample-run.txt), and the same run
+captured as an image is [`docs/test-run.png`](docs/test-run.png). Both come from
+the commit they sit next to: clone, install, run, capture.
+
 ## Screenshots
 
-`screenshots/` contains PNGs made from console output:
-`00_test_run.png` (the PASS/FAIL run), one image per scenario and per policy
-question, and `99_result.png`. Regenerate after adding your API key so they show
-your own run:
+`screenshots/` contains PNGs generated from console output by
+`tools/make_screenshots.py`: `00_test_run.png` (the PASS/FAIL run), one image per
+scenario and per policy question, and `99_result.png`. They are rendered from the
+text, not photographed from a terminal. For an actual capture of a real run, use
+[`docs/test-run.png`](docs/test-run.png). Regenerate the generated set after
+adding your API key so they show your own run:
 
 ```bash
 python tools/make_screenshots.py

@@ -1,0 +1,43 @@
+==============================================================================
+LEAVE APPROVAL AGENT - TEST RUN
+==============================================================================
+policy: 25 chunks from 2 pages | embeddings: local:tfidf
+explanation model: offline:extractive
+------------------------------------------------------------------------------
+[PASS] M1  Within balance                   expected APPROVED        got APPROVED
+       Annual, 2 days, balance 8; notice confirmed
+       APPROVED under section 4.1 and 4.2: annual leave within the available balance, requested 2 working days ahead as required, with notice confirmed. Balance is sufficient (2 of 8 days used).
+[PASS] M2  Insufficient balance             expected REJECTED        got REJECTED
+       Annual, 9 days, balance 4
+       REJECTED under section 3.3: 9 day(s) requested but only 4 day(s) available. The annual entitlement is a cap, not a replacement for the balance. A request that breaks a non-discretionary limit cannot ...
+[PASS] M3  Invalid duration                 expected REJECTED        got REJECTED
+       Annual, 0 days, balance 5
+       REJECTED under section 3.1: Requested duration must be positive; got 0. A request that breaks a non-discretionary limit cannot be approved by the assistant.
+[PASS] M4  Negative balance                 expected REJECTED        got REJECTED
+       Annual, 2 days, balance -1
+       REJECTED under section 3.2: Available balance is negative (-1); a negative balance is invalid. A request that breaks a non-discretionary limit cannot be approved by the assistant.
+[PASS] M5  Sick leave documentation         expected PENDING_REVIEW  got PENDING_REVIEW
+       Sick, 4 days, balance 8, certificate not verified
+       PENDING_REVIEW under section 6.2: sick leave of 4 consecutive working days needs a medical certificate, and the medical certificate is not verified. A verified certificate and sufficient balance may ...
+[PASS] M6  Unpaid leave                     expected PENDING_REVIEW  got PENDING_REVIEW
+       Unpaid, 3 days, balance 0
+       PENDING_REVIEW under section 7.1 and 7.2: unpaid leave is not checked against a paid balance, but it needs explicit approval from both the reporting manager and HR, and an assistant must not approve ...
+------------------------------------------------------------------------------
+[PASS] Q1  question -> ANSWERED
+       Q: How many casual leave days can I take at once, and how much notice do I need?
+       A: - 5.1 Casual leave may not exceed three consecutive working days per request.
+- Requests exceeding three consecutive working days are REJECTED under the casual-leave category.
+- 5.2 Employees should submit casual leave at least one working 
+[PASS] Q2  question -> ANSWERED
+       Q: Do I need a medical certificate for four consecutive days of sick leave?
+       A: - Example D: Sick leave, 4 consecutive days requested, balance 8, medical certificate not verified -> PENDING_REVIEW.
+- 6.1 Sick leave of one or two consecutive working days does not require a medical certificate under this company policy.
+[PASS] Q3  question -> NOT_IN_POLICY
+       Q: How many leave days did our CEO take last year?
+       A: Not available in the policy. The Employee Leave Policy 2026 does not cover the CEO's personal leave history; section 10 lists it as outside the document, so the assistant must not invent a rule.
+[PASS] Q4  question -> NOT_IN_POLICY
+       Q: Can I encash my unused annual leave at the end of the year?
+       A: Not available in the policy. The Employee Leave Policy 2026 does not cover leave encashment; section 10 lists it as outside the document, so the assistant must not invent a rule.
+------------------------------------------------------------------------------
+RESULT: 10/10 checks passed
+==============================================================================
