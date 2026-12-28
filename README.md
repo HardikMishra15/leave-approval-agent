@@ -140,3 +140,14 @@ python tools/make_screenshots.py
 - In offline mode, the "policy reading" quotes relevant clauses instead of
   generating an explanation. Add an API key to get model-written explanations.
 - The project doesn't integrate with GitHub or Gmail and isn't deployed.
+
+## Status
+
+Cloned from this repo into a clean environment (Python 3.10, no API key) and run:
+
+```bash
+pip install -r requirements.txt
+python run_tests.py
+```
+
+Result: 10/10 checks passed in offline mode. `requirements.txt` is pinned to the exact versions used for that run.
