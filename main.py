@@ -10,7 +10,6 @@ decision.
 import argparse
 from typing import Any, Dict, Optional
 
-import config
 import graph as graph_module
 import nodes
 import policy_rules as rules
