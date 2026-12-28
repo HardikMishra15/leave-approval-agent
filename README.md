@@ -177,4 +177,6 @@ pip install -r requirements.txt
 python run_tests.py
 ```
 
-Result: 10/10 checks passed in offline mode. `requirements.txt` is pinned to the exact versions used for that run.
+Result: 10/10 checks passed in offline mode, and `python -m unittest discover -s tests`
+passes 22 tests. `requirements.txt` is pinned to the exact versions used for that
+run. GitHub Actions reruns both on every push and pull request.
